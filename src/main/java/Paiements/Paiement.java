@@ -4,32 +4,41 @@ import lombok.Getter;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
-import java.util.Locale;
 
 @Getter
 public class Paiement {
    private int idPaiement;
-    public double montantPaye;
+    public double montant;
     private LocalDateTime dateHeurePaiement;
     private Frais frais;
 
-    public Paiement() {
+    public Paiement(int idPaiement,double montant,LocalDateTime dateHeurePaiement,Frais frais) {
         this.idPaiement = idPaiement;
-        this.montantPaye = montantPaye;
+        this.montant = montant;
         this.dateHeurePaiement = dateHeurePaiement;
         this.frais=frais;
 
 
     }
 
-    public Paiement(int idPaiement, double montantPaye, LocalDateTime dateHeurePaiement) {
-    }
 
-    public String getStatutPaiement(Instant t){
-        return Paiement.stream().filter(frais.().isBefore(t))
-    }
 
-    private static Locale stream() {
+
+    public String getStatutPaiement(Instant t) {
+        String getStatutPaiement = "";
+        if(t.isBefore(frais.deadline) && montant<frais.montantAPayer){
+            return getStatutPaiement+="IN PROGRESS";
+        } else if (t.isAfter(frais.deadline) && montant!=frais.montantAPayer) {
+            return getStatutPaiement+="IN PROGRESS";
+        } else if (t.isBefore(frais.deadline) && montant==frais.montantAPayer) {
+            return getStatutPaiement+="IN PROGRESS";
+
+        } else if (montant>frais.montantAPayer) {
+            return getStatutPaiement+="IN PROGRESS";
+
+        }
+
+        return getStatutPaiement;
     }
 
 
